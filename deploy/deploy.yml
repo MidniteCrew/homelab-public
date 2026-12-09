@@ -1,0 +1,42 @@
+# Goes in .github/workflows/deploy.yml in each of my app repos
+
+# runs in order:
+# 1. check: runs on github. builds the image and smoke tests it
+# 2. deploy: runs on the Pi (runner on pi) and calls deploy.sh
+
+# Note: self-hosted runner so I don't need to open SSH or keep deploy keys in Github
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch: {} # manual run button
+
+concurrency: deploy # only 1 deploy at a time 
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # syntax checks
+      - run: python3 -m py_compile app/*.py
+      - run: bash -n scripts/*.sh
+
+      # build + smoke test
+      - run: docker build -t myapp:ci .
+      - name: Smoke test
+        run: |
+          docker run -d --name ci-app -p 127.0.0.1:<PORT#>:<PORT#> myapp:ci
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:<PORT#>/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:<PORT#>/ -o /dev/null
+          docker rm -f ci-app
+
+  deploy:
+    needs: check
+    runs-on: [self-hosted, myapp-pi]  # label from when I registered the runner
+    timeout-minutes: 15
+    steps:
+      - run: ./fakepath/deploy.sh

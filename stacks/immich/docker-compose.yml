@@ -1,0 +1,42 @@
+# Immich (photos), public through the cloudflare tunnel
+services:
+  immich_server:
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    container_name: immich_server
+    command: ["start.sh", "immich"]
+    volumes:
+      - ${UPLOAD_LOCATION}:./fakepath
+    env_file: .env
+    depends_on: [redis, database]
+    ports:
+      - "127.0.0.1:<PORT#>:<PORT#>"
+    restart: unless-stopped
+
+  immich_microservices:
+    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    container_name: immich_microservices
+    command: ["start.sh", "microservices"]
+    volumes:
+      - ${UPLOAD_LOCATION}:./fakepath
+    env_file: .env
+    depends_on: [redis, database, immich_machine_learning]
+    restart: unless-stopped
+
+  immich_machine_learning:
+    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+    container_name: immich_machine_learning
+    env_file: .env
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: immich_redis
+    restart: unless-stopped
+
+  database:
+    image: tensorchord/pgvecto-rs:pg14-v0.2.0
+    container_name: immich_postgres
+    env_file: .env
+    volumes:
+      - ${DB_DATA_LOCATION}:./fakepath
+    restart: unless-stopped

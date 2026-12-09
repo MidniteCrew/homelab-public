@@ -1,0 +1,14 @@
+# FreshRSS (RSS reader), public through the cloudflare tunnel
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:<PORT#>:<PORT#>"
+    environment:
+      TZ: ${TZ}
+      CRON_MIN: "13"          # refresh feeds every hour at :13
+    volumes:
+      - ./fakepath:./fakepath
+      - ./fakepath:./fakepath

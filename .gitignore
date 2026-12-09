@@ -1,0 +1,26 @@
+# Secrets (only .env.example gets committed)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+credentials*.json
+cert.json
+
+# Data folders the containers create
+data/
+db/
+config/
+kuma-data/
+ntfy-cache/
+upload/
+postgres/
+extensions/
+**/caddy/data/
+**/caddy/config/
+
+# mac junk
+.DS_Store

@@ -1,0 +1,23 @@
+# this is to reverse proxy
+# private endpoints only. public apps go through the Cloudflare tunnel (not Caddy)
+
+# tailscale name
+# caddy gets + renews the cert from tailscaled on its own for *.ts.net
+my-server.my-tailnet.ts.net {
+    reverse_proxy 127.0.0.1:<PORT#>
+}
+
+# Internal apps (Caddy's own cert, VPN IPs only)
+app1.example.com {
+    tls internal
+    @outside not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48   # Tailscale IP ranges
+    abort @outside
+    reverse_proxy 127.0.0.1:<PORT#>
+}
+
+app2.example.com {
+    tls internal
+    @outside not remote_ip 100.64.0.0/10 fd7a:115c:a1e0::/48
+    abort @outside
+    reverse_proxy 127.0.0.1:<PORT#>
+}

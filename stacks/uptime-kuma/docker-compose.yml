@@ -1,0 +1,12 @@
+# checks everything and alerts through ntfy
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    network_mode: host
+    environment:
+      UPTIME_KUMA_HOST: 127.0.0.1
+      UPTIME_KUMA_PORT: "<PORT#>"
+    volumes:
+      - ./fakepath:./fakepath
+    restart: unless-stopped

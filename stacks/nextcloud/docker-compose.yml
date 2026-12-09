@@ -1,0 +1,37 @@
+# Nextcloud + MariaDB (linuxserver images)
+# DB has no port, only nextcloud can talk to it
+services:
+  nextcloud:
+    image: lscr.io/linuxserver/nextcloud:latest
+    container_name: nextcloud
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    volumes:
+      - ./fakepath:./fakepath
+      - ${NEXTCLOUD_DATA}:./fakepath
+      # Optional, shows my laptop backup folder in nextcloud
+      - ${EXTERNAL_DIR}:./fakepath
+    ports:
+      - "127.0.0.1:<PORT#>:<PORT#>"
+    depends_on: [nextcloud_db]
+    restart: unless-stopped
+
+  nextcloud_db:
+    image: lscr.io/linuxserver/mariadb:latest
+    container_name: nextcloud_db
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./fakepath:./fakepath
+    restart: unless-stopped
+
+# Background jobs run from the host crontab:
+# */5 * * * * docker exec nextcloud occ background:cron

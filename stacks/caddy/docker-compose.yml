@@ -1,0 +1,15 @@
+# caddy (reverse proxy) for the VPN only apps
+
+# Host network so it can reach the 127.0.0.1 apps. <PORT#>/<PORT#> are only open on the VPN anyway
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    network_mode: host
+    volumes:
+      - ./fakepath:./fakepath:ro
+      - ./fakepath:./fakepath          # certs
+      - ./fakepath:./fakepath
+      # tailscale certs
+      - ./fakepath:./fakepath
+    restart: unless-stopped

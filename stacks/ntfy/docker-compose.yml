@@ -1,0 +1,22 @@
+# ntfy, sends alerts to my phone
+services:
+  ntfy:
+    image: binwiederhier/ntfy:latest
+    container_name: ntfy
+    command: serve
+    environment:
+      NTFY_BASE_URL: ${NTFY_BASE_URL}
+      # for iPhone pushes. ntfy.sh only gets the message id
+      NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
+      NTFY_CACHE_FILE: ./fakepath
+      NTFY_BEHIND_PROXY: "true"
+    volumes:
+      - ./fakepath:./fakepath
+    ports:
+      - "127.0.0.1:<PORT#>:<PORT#>"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --tries=1 http://localhost:<PORT#>/v1/health -O - | grep -q true"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped

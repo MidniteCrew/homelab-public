@@ -1,0 +1,16 @@
+# n8n, public through the cloudflare tunnel
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:<PORT#>:<PORT#>"
+    environment:
+      TZ: ${TZ}
+      N8N_HOST: ${N8N_HOST}
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${N8N_HOST}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+    volumes:
+      - ./fakepath:./fakepath
