@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy script. Self-hosted runners trigger this
+# deploy script. self hosted runners trigger
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
