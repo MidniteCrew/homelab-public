@@ -44,7 +44,7 @@ This repo is a scrubbed copy of my real configs to show the general architecture
 ```
 
 - Public apps go through a Cloudflare tunnel. `cloudflared` on the Pi connects out to Cloudflare, so I don't have to open any ports on my router. Cloudflare handles HTTPS too.
-- Private apps are only reachable over Tailscale. Caddy sits in front of them and only lets in Tailscale IPs. It gets its certs straight from Tailscale (or uses its own internal CA). Uptime Kuma and ntfy just use `tailscale serve`.
+- Private apps are only reachable over Tailscale. Caddy sits in front of them and only lets in Tailscale IPs. It gets its certs straight from Tailscale. Uptime Kuma and ntfy just use `tailscale serve`.
 - Every container is bound to 127.0.0.1, so the only way in is through the tunnel or the VPN. Learn more here: [security/firewall.md](security/firewall.md).
 
 ## Deploys
