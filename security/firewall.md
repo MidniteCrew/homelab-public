@@ -1,6 +1,6 @@
 # Firewall
 
-The Pi runs about 20 containers on my home network, but there's no open port to the internet. This is how that works.
+The Pi runs about 20 containers on my home network, but there's no open port to the internet.
 
 ## Who can get in? And how?
 
