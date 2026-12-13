@@ -9,7 +9,7 @@ This repo is a scrubbed copy of my real configs to show the general architecture
 - Raspberry Pi 5, 16 GB RAM
 - microSD for the OS, 2 TB USB SSD for Docker and all the app data
 - Debian 13 with the Raspberry Pi kernel
-- Docker + Compose v2, everything set to `restart: unless-stopped`
+- Docker + Compose v2
 
 ## What's running
 
@@ -18,11 +18,11 @@ This repo is a scrubbed copy of my real configs to show the general architecture
 | [`nextcloud`](stacks/nextcloud) | My own Google Drive (+ MariaDB) | Cloudflare tunnel |
 | [`immich`](stacks/immich) | My own Google Photos, with face recognition and image search (+ Postgres, Redis) | Cloudflare tunnel |
 | [`n8n`](stacks/n8n) | Automations, similar to Zapier | Cloudflare tunnel |
-| [`freshrss`](stacks/freshrss) | RSS reader | Cloudflare tunnel |
+| [`freshrss`](stacks/freshrss) | RSS reader (similar to an instagram feed) | Cloudflare tunnel |
 | [`uptime-kuma`](stacks/uptime-kuma) | Tells me when something goes down | VPN only |
 | [`ntfy`](stacks/ntfy) | Sends alerts to my phone | VPN only |
 | [`caddy`](stacks/caddy) | Reverse proxy for the private apps | VPN only |
-| My apps | 3 web apps I made (Node.js and Python) | VPN only |
+| My apps | Web apps I made (Node.js and Python) | VPN only |
 
 ## How it's set up
 
