@@ -60,7 +60,7 @@ I went with a self-hosted runner so Github never needs SSH access to the Pi. The
 
 ## Security
 
-- UFW blocks everything by default. SSH, web, SMB and DNS are only open on Tailscale.
+- UFW blocks everything by default.
 - Docker ignores UFW (more on that below), so there's also a `DOCKER-USER` rule, and everything binds to localhost.
 - SSH is key only, no root login, `MaxAuthTries 3` (+ fail2ban).
 - Each stack has its own Docker network and databases don't publish any ports.
