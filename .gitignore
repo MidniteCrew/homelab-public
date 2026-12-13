@@ -13,6 +13,7 @@ cert.json
 # Data folders the containers create
 data/
 db/
+docs/
 config/
 kuma-data/
 ntfy-cache/
